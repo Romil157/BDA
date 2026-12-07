@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Practical exam revision guide for R, Hive, Hadoop, MongoDB, FM algorithm, Bloom filter and MapReduce.">
+<title>Big Data & R Programming — Practical Exam Revision</title>
+<style>
+:root{--ink:#17212b;--muted:#617181;--paper:#f4f6f8;--panel:#fff;--line:#dfe5eb;--accent:#234e70;--accent2:#3c6e91;--soft:#eaf1f6;--code:#101923;--codeink:#e8eef4;--green:#1d6b51;--shadow:0 8px 28px rgba(25,43,58,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.62 Inter,Segoe UI,Roboto,Arial,sans-serif}
+.topbar{background:#142b3d;color:#fff;padding:34px max(24px,calc((100% - 1360px)/2)) 28px}.topbar-inner{max-width:1360px;margin:auto}.kicker{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#b9cbd8;font-weight:700}.topbar h1{font-size:clamp(27px,4vw,42px);line-height:1.13;letter-spacing:-.035em;margin:9px 0 12px;max-width:850px}.subtitle{color:#d1dee7;max-width:760px;margin:0;font-size:15px}.meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.meta-pill{border:1px solid #496276;border-radius:999px;padding:5px 10px;color:#e0eaf0;font-size:12px}
+.layout{max-width:1360px;margin:26px auto;padding:0 24px;display:grid;grid-template-columns:278px minmax(0,1fr);gap:26px;align-items:start}.sidebar{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 14px;box-shadow:var(--shadow)}.sidebar-title{font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin:0 8px 12px}.search-wrap{position:relative;margin:0 4px 16px}.search-wrap input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px 10px 34px;font:inherit;font-size:13px;outline:none;background:#fbfcfd}.search-wrap input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px #3c6e9120}.search-icon{position:absolute;left:11px;top:7px;color:var(--muted)}.nav-group{margin-top:15px}.nav-heading{padding:0 8px 6px;color:#778694;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:800}.nav-link{display:flex;gap:9px;align-items:flex-start;padding:7px 8px;border-radius:7px;text-decoration:none;color:#364656;font-size:12px;line-height:1.35}.nav-link span{color:#8a99a5;font-variant-numeric:tabular-nums;font-weight:700}.nav-link:hover,.nav-link.active{background:var(--soft);color:#143c58}.nav-link.active span{color:var(--accent)}
+main{min-width:0}.intro-card,.quick-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:18px}.intro-card h2,.quick-card h2{font-size:19px;margin:0 0 8px;letter-spacing:-.02em}.intro-card p,.quick-card p{margin:6px 0;color:var(--muted)}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.quick-stat{background:#f6f8fa;border:1px solid #e7edf1;padding:12px;border-radius:10px}.quick-stat strong{display:block;font-size:21px;line-height:1.1;color:var(--accent)}.quick-stat span{font-size:11px;color:var(--muted)}.tipline{border-left:3px solid var(--accent2);padding:9px 12px;background:#f2f6f9;margin-top:15px;color:#334b5e;font-size:13px}
+.experiment{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:23px 24px;margin:18px 0;box-shadow:var(--shadow);scroll-margin-top:18px}.exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:800;color:#748595}.eyebrow span{padding:0 5px;color:#b0bac2}.experiment h2{font-size:22px;line-height:1.25;letter-spacing:-.025em;margin:5px 0 10px}.top-link{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--accent);background:var(--soft);text-decoration:none;font-weight:800;flex:none}.aim{margin:0 0 16px;color:#445564}.aim strong{color:var(--ink)}.content-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin:14px 0 18px}.mini-panel{border:1px solid #e5ebef;border-radius:10px;padding:13px 15px;background:#fcfdfe;min-width:0}.mini-panel h3,.code-heading h3{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:#536777;margin:0 0 8px}.mini-panel ol,.mini-panel ul{margin:0;padding-left:19px}.mini-panel li{padding:2px 0;color:#4c5c69;font-size:13px}.output-panel{background:#f3f7f9}.output-panel pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#28516b;margin:0}.code-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:7px 0 8px}.code-heading h3{margin:0}.copy-btn{border:1px solid #cfd9e1;background:#fff;border-radius:7px;padding:6px 10px;color:#34546b;font:600 12px inherit;cursor:pointer}.copy-btn:hover{background:var(--soft)}.code-block{margin:0;border-radius:10px;background:var(--code);color:var(--codeink);padding:17px;overflow:auto;max-height:560px;font:12px/1.62 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;tab-size:2}.code-block code{font:inherit;white-space:pre}.exam-notes{margin-top:13px;border-top:1px solid #e6ebef;padding-top:11px}.exam-notes summary{font-size:13px;font-weight:700;color:#39586e;cursor:pointer}.exam-notes ul{margin:9px 0 0;padding-left:20px}.exam-notes li{color:#526271;font-size:13px;padding:2px 0}.empty-state{display:none;background:#fff;border:1px dashed #bdcbd5;border-radius:12px;text-align:center;padding:35px;color:var(--muted)}.footer{max-width:1360px;margin:0 auto;padding:5px 24px 35px;color:#788795;font-size:12px}.footer strong{color:#4b5f6e}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:0;max-height:none}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.nav-group{margin-top:7px}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.topbar{padding:27px 18px}.layout{padding:0 12px;margin:14px auto}.sidebar nav{grid-template-columns:1fr}.experiment{padding:18px 15px}.content-grid{grid-template-columns:1fr}.experiment h2{font-size:19px}.intro-card,.quick-card{padding:18px}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:#fff;font-size:11pt}.topbar{background:#fff;color:#111;padding:0 0 18px;border-bottom:2px solid #222}.kicker,.subtitle{color:#333}.meta-pill{color:#333;border-color:#aaa}.layout{display:block;max-width:none;margin:15px 0;padding:0}.sidebar{display:none}.intro-card,.quick-card,.experiment{box-shadow:none;border:1px solid #bbb;break-inside:avoid;margin:10px 0;padding:14px}.code-block{max-height:none;white-space:pre-wrap;overflow:visible;background:#f4f4f4;color:#111;border:1px solid #ccc;font-size:8pt}.copy-btn,.top-link{display:none}.exam-notes{break-inside:avoid}.footer{padding:10px 0}.experiment{break-before:auto}}
+
+/* Colour refresh: richer category accents while keeping the revision sheet readable. */
+:root{
+  --ink:#18233b;--muted:#5c6b82;--paper:#f3f5fb;--panel:#ffffff;--line:#dce3f0;
+  --accent:#4f46e5;--accent2:#0e9aa7;--soft:#eef0ff;--code:#111a2e;--codeink:#edf2ff;
+  --green:#14856d;--shadow:0 10px 30px rgba(38,48,92,.09)
+}
+body{
+  background:radial-gradient(ellipse at 8% 0%,rgba(99,102,241,.10),transparent 34%),
+             radial-gradient(ellipse at 96% 12%,rgba(20,184,166,.09),transparent 29%),var(--paper)
+}
+.topbar{
+  background:linear-gradient(118deg,#111b43 0%,#263b7a 48%,#5b3d91 100%);
+  position:relative;overflow:hidden
+}
+.topbar:after{
+  content:"";position:absolute;width:360px;height:360px;border-radius:50%;
+  right:-110px;top:-215px;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)
+}
+.topbar-inner{position:relative;z-index:1}
+.kicker{color:#c7d2fe}
+.meta-pill{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.24);backdrop-filter:blur(4px)}
+.layout{gap:24px}
+.sidebar{border-top:4px solid #6366f1;background:linear-gradient(180deg,#fff 0%,#fbfbff 100%)}
+.sidebar-title{color:#29345c}
+.nav-heading{color:#6b6fa0}
+.nav-link{transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav-link:hover{transform:translateX(2px);background:#f0efff;color:#4338ca}
+.nav-link.active{background:linear-gradient(90deg,#e9eaff,#f4f3ff);color:#3730a3}
+.nav-link.active span{color:#5b55d6}
+.search-wrap input:focus{border-color:#7772ee;box-shadow:0 0 0 3px #6366f122}
+.intro-card{border-top:4px solid #4f6ce8;background:linear-gradient(135deg,#fff 0%,#f7f8ff 100%)}
+.quick-card{border-top:4px solid #0f9b91}
+.quick-stat{border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease}
+.quick-stat:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(45,55,105,.08)}
+.quick-stat:nth-child(1){background:#eef2ff;border-color:#dfe5ff}
+.quick-stat:nth-child(1) strong{color:#4f46e5}
+.quick-stat:nth-child(2){background:#e9fbf6;border-color:#d2f4e9}
+.quick-stat:nth-child(2) strong{color:#0f8b70}
+.quick-stat:nth-child(3){background:#fff5e9;border-color:#ffead0}
+.quick-stat:nth-child(3) strong{color:#c47716}
+.quick-stat:nth-child(4){background:#f8efff;border-color:#edddff}
+.quick-stat:nth-child(4) strong{color:#8b45bb}
+.tipline{border-left-color:#0ea5a4;background:linear-gradient(90deg,#e8faf7,#f3fbff);color:#245d66;border-radius:0 8px 8px 0}
+.experiment{
+  border:1px solid var(--line);border-top:4px solid var(--exp-color,#6366f1);
+  background:linear-gradient(145deg,#fff 0%,var(--exp-tint,#fbfbff) 180%);
+  transition:transform .18s ease,box-shadow .18s ease
+}
+.experiment:hover{box-shadow:0 14px 34px rgba(38,48,92,.12);transform:translateY(-1px)}
+#exp-1{--exp-color:#e89b25;--exp-tint:#fff8eb}
+#exp-2,#exp-3,#exp-12,#exp-13,#exp-14,#exp-15,#exp-16,#exp-17{--exp-color:#7664df;--exp-tint:#f5f3ff}
+#exp-4,#exp-5,#exp-6{--exp-color:#18a17d;--exp-tint:#effbf6}
+#exp-7,#exp-8{--exp-color:#e56e58;--exp-tint:#fff4f1}
+#exp-9,#exp-10,#exp-11{--exp-color:#1599bb;--exp-tint:#effaff}
+.eyebrow{color:var(--exp-color,#6366f1)}
+.eyebrow span{color:#b7bfd0}
+.experiment h2{color:#202b49}
+.top-link{color:var(--exp-color,#4f46e5);background:var(--exp-tint,#eef0ff);border:1px solid color-mix(in srgb,var(--exp-color,#6366f1) 18%,white)}
+.aim{color:#536078}
+.aim strong{color:#252f4d}
+.mini-panel{background:rgba(255,255,255,.82);border-color:#e5e8f2}
+.mini-panel h3,.code-heading h3{color:#586483}
+.output-panel{background:var(--exp-tint,#f5f7ff);border-color:color-mix(in srgb,var(--exp-color,#6366f1) 18%,white)}
+.output-panel pre{color:#30496d}
+.copy-btn{border-color:color-mix(in srgb,var(--exp-color,#6366f1) 35%,white);color:var(--exp-color,#4f46e5);background:#fff}
+.copy-btn:hover{background:var(--exp-tint,#f1f0ff);border-color:var(--exp-color,#6366f1)}
+.code-block{border:1px solid #273452;box-shadow:inset 3px 0 0 var(--exp-color,#6366f1);background:linear-gradient(115deg,#111a2e,#17223a)}
+.exam-notes{border-top-color:color-mix(in srgb,var(--exp-color,#6366f1) 25%,white)}
+.exam-notes summary{color:var(--exp-color,#4f46e5)}
+.exam-notes li::marker{color:var(--exp-color,#6366f1)}
+.footer strong{color:#4f46e5}
+@media(prefers-reduced-motion:reduce){.nav-link,.quick-stat,.experiment{transition:none}.experiment:hover,.quick-stat:hover,.nav-link:hover{transform:none}}
+@media print{
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar{background:#fff;color:#111;border-bottom:3px solid #4f46e5}
+  .experiment{border-top:3px solid var(--exp-color,#777);background:#fff}
+  .output-panel,.quick-stat,.tipline{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .code-block{background:#f4f5fb;color:#111;border-color:#c8cede;box-shadow:none}
+}
+
+
+</style>
+</head>
+<body id="top">
+<header class="topbar"><div class="topbar-inner">
+  <div class="kicker">Practical examination · Complete revision sheet</div>
+  <h1>Big Data &amp; R Programming</h1>
+  <p class="subtitle">A single-file lab guide covering all 17 practice questions — with programs, commands, procedures, expected results and last-minute exam notes.</p>
+  <div class="meta-row"><span class="meta-pill">17 experiments</span><span class="meta-pill">R · Hive · Hadoop · MongoDB</span><span class="meta-pill">Python algorithms · Java MapReduce</span><span class="meta-pill">Works offline</span></div>
+</div></header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Experiment index</div>
+    <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search topics or commands…" aria-label="Search experiments"></div>
+    <nav><div class="nav-group"><div class="nav-heading">SQL</div><a class="nav-link" href="#exp-1" data-nav="1"><span>01</span>Create an Employee table with salary</a></div><div class="nav-group"><div class="nav-heading">R Programming</div><a class="nav-link" href="#exp-2" data-nav="2"><span>02</span>Define a function in a script, source it, and print multiples</a><a class="nav-link" href="#exp-3" data-nav="3"><span>03</span>Merge two data frames using roll number</a><a class="nav-link" href="#exp-12" data-nav="12"><span>12</span>Create and display a data frame of five employees</a><a class="nav-link" href="#exp-13" data-nav="13"><span>13</span>Create and print a heterogeneous list in R</a><a class="nav-link" href="#exp-14" data-nav="14"><span>14</span>Draw a bell curve for a random normal distribution</a><a class="nav-link" href="#exp-15" data-nav="15"><span>15</span>Create a bar plot of marks in five subjects</a><a class="nav-link" href="#exp-16" data-nav="16"><span>16</span>Create matrices and fill them by rows or columns</a><a class="nav-link" href="#exp-17" data-nav="17"><span>17</span>Create a sequence, find a mean, and calculate a sum</a></div><div class="nav-group"><div class="nav-heading">Hive &amp; Hadoop</div><a class="nav-link" href="#exp-4" data-nav="4"><span>04</span>Create a Hive table, load employee data, and display records</a><a class="nav-link" href="#exp-5" data-nav="5"><span>05</span>Create a partitioned Hive table and add country = &#x27;AUS&#x27;</a><a class="nav-link" href="#exp-6" data-nav="6"><span>06</span>Hadoop basic commands (HDFS) </a></div><div class="nav-group"><div class="nav-heading">MongoDB</div><a class="nav-link" href="#exp-7" data-nav="7"><span>07</span>Create and insert a social media post using MongoDB</a><a class="nav-link" href="#exp-8" data-nav="8"><span>08</span>Create and update a social media post using MongoDB</a></div><div class="nav-group"><div class="nav-heading">Algorithms (Python)</div><a class="nav-link" href="#exp-9" data-nav="9"><span>09</span>Implement the Flajolet–Martin (FM) algorithm</a><a class="nav-link" href="#exp-10" data-nav="10"><span>10</span>Implement a Bloom filter and test membership</a></div><div class="nav-group"><div class="nav-heading">Algorithms (Hadoop MapReduce)</div><a class="nav-link" href="#exp-11" data-nav="11"><span>11</span>Word Count using Hadoop MapReduce (Java)</a></div></nav>
+  </aside>
+  <main>
+    <section class="intro-card">
+      <h2>How to use this revision sheet</h2>
+      <p>Revise one experiment at a time. Read the aim, follow the procedure, then practise typing the program without looking. Use <strong>Copy code</strong> to copy a complete program or command set.</p>
+      <div class="quick-grid">
+        <div class="quick-stat"><strong>01–03</strong><span>SQL and R data handling</span></div>
+        <div class="quick-stat"><strong>04–06</strong><span>Hive and HDFS commands</span></div>
+        <div class="quick-stat"><strong>07–08</strong><span>MongoDB CRUD operations</span></div>
+        <div class="quick-stat"><strong>09–17</strong><span>Algorithms and R programs</span></div>
+      </div>
+      <div class="tipline"><strong>Exam tip:</strong> For a practical, remember the sequence: create the data/table → insert or load data → execute the operation → display and verify the result.</div>
+    </section>
+    <section class="quick-card">
+      <h2>Before you start</h2>
+      <p><strong>R experiments:</strong> Open RStudio, create an R Script, paste the code and click Run or use Ctrl+Enter. For plots, check the Plots pane.</p>
+      <p><strong>Hadoop / Hive:</strong> Use the configured lab machine. Hadoop examples assume HDFS is running and Hive is connected to the Hadoop environment. File paths and service commands can differ by lab setup.</p>
+      <p><strong>MongoDB:</strong> Run shell commands in <code>mongosh</code>. Python algorithm examples require Python 3 and use only the standard library.</p>
+    </section>
+    <div id="empty" class="empty-state">No matching experiment. Try searching for R, Hive, MongoDB, Bloom filter or MapReduce.</div>
+    <article class="experiment" id="exp-1" data-search="sql employee table salary insert select create an employee table with salary sql">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 01 <span>•</span> SQL</div><h2>Create an Employee table with salary</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Create one table that stores employee details, including salary, then insert and display records.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Open MySQL / SQL command line or the SQL editor provided in your lab.</li><li>Run the CREATE TABLE statement once, then insert the sample rows.</li><li>Run SELECT to display the complete table.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>Three employee records are displayed with id, name and salary.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>CREATE TABLE Employee (
+  id INT PRIMARY KEY, name VARCHAR(30), salary DECIMAL(10,2)
+);
+INSERT INTO Employee VALUES
+(1, &#x27;Aarav&#x27;, 45000), (2, &#x27;Meera&#x27;, 38000), (3, &#x27;Kabir&#x27;, 42000);
+SELECT * FROM Employee;</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>A primary key uniquely identifies each employee.</li><li>DECIMAL(10,2) is suitable for salary values that may contain paise/cents.</li><li>If your lab uses Oracle, MySQL or PostgreSQL, small datatype or insert-syntax differences may apply.</li></ul></details>
+    </article><article class="experiment" id="exp-2" data-search="r function script source multiples function arguments define a function in a script, source it, and print multiples r programming">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 02 <span>•</span> R Programming</div><h2>Define a function in a script, source it, and print multiples</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Write an R function in a separate file, load it into RStudio using source(), and display multiples of a number.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Save the function as multiples.R.</li><li>In RStudio, run source(&quot;multiples.R&quot;).</li><li>Call print_multiples(5) to display the first 10 multiples of 5.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>5 x 1 = 5
+5 x 2 = 10
+5 x 3 = 15
+...
+5 x 10 = 50</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code># Save the function in multiples.R
+print_multiples &lt;- function(n) {
+  for (i in 1:10) cat(n * i, &quot; &quot;)
+}
+
+# Run in the RStudio Console
+source(&quot;multiples.R&quot;)
+print_multiples(5)</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>source() loads and runs the saved R script.</li><li>The function takes one argument: the number.</li><li>Use getwd() to check the working directory.</li></ul></details>
+    </article><article class="experiment" id="exp-3" data-search="r data frame merge roll number student subject marks merge two data frames using roll number r programming">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 03 <span>•</span> R Programming</div><h2>Merge two data frames using roll number</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Create one student data frame and one marks data frame, then combine matching rows using roll_no.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Create the student details data frame.</li><li>Create the subject and marks data frame.</li><li>Use merge() with by = &quot;roll_no&quot; to join the common records.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>A combined data frame is printed with columns: roll_no, name, class, subject and marks.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>students &lt;- data.frame(roll_no=1:3, name=c(&quot;Asha&quot;, &quot;Ravi&quot;, &quot;Neha&quot;), class=&quot;TY&quot;)
+marks &lt;- data.frame(roll_no=1:3, subject=&quot;R&quot;, marks=c(85, 78, 92))
+print(merge(students, marks, by=&quot;roll_no&quot;))</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>merge() matches rows using the common key column.</li><li>By default, merge() performs an inner join and sorts by the key.</li><li>Use all = TRUE for a full outer join, all.x = TRUE for a left join, or all.y = TRUE for a right join.</li></ul></details>
+    </article><article class="experiment" id="exp-4" data-search="hive create table load data employee records csv select create a hive table, load employee data, and display records hive &amp; hadoop">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 04 <span>•</span> Hive &amp; Hadoop</div><h2>Create a Hive table, load employee data, and display records</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Create a Hive table, load a local CSV file into it, and query the employee records.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Create a local file named employees.csv with no header row.</li><li>Start the Hive shell or open your Hive SQL editor.</li><li>Create the table, load the file, and run SELECT.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>The rows from employees.csv appear in the Hive query result. The local file path must exist on the machine running the Hive client.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code># employees.csv: 1,Aarav,45000  (one record per line)
+CREATE TABLE employees (id INT, name STRING, salary DOUBLE)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY &#x27;,&#x27;;
+
+LOAD DATA LOCAL INPATH &#x27;/home/hadoop/employees.csv&#x27; INTO TABLE employees;
+SELECT * FROM employees;</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>LOCAL means the source file is on the local filesystem; without LOCAL, Hive expects a file in the distributed filesystem.</li><li>The sample CSV must use commas and should not include a header unless you configure the table to skip it.</li><li>For a repeatable load, use a new table or clear the table/location before loading duplicate data.</li></ul></details>
+    </article><article class="experiment" id="exp-5" data-search="hive partition partitioned by country aus alter table insert create a partitioned hive table and add country = &#x27;aus&#x27; hive &amp; hadoop">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 05 <span>•</span> Hive &amp; Hadoop</div><h2>Create a partitioned Hive table and add country = &#x27;AUS&#x27;</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Partition a Hive table by country and create the AUS partition.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Create a table with country in PARTITIONED BY.</li><li>Add the static partition for AUS.</li><li>Run SHOW PARTITIONS to verify it.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>SHOW PARTITIONS displays the partition country=AUS. The partition is created but contains no rows until data is inserted.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>CREATE TABLE employee (
+  id INT, name STRING, salary DOUBLE
+) PARTITIONED BY (country STRING);
+
+ALTER TABLE employee ADD IF NOT EXISTS PARTITION (country=&#x27;AUS&#x27;);
+SHOW PARTITIONS employee;</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>Declare the partition column in PARTITIONED BY.</li><li>ADD PARTITION creates the partition metadata; it does not insert records.</li><li>Insert data later with INSERT INTO TABLE ... PARTITION (country=&#x27;AUS&#x27;).</li></ul></details>
+    </article><article class="experiment" id="exp-6" data-search="hadoop hdfs dfs mkdir ls put get cat rm copyfromlocal commands hadoop basic commands (hdfs)  hive &amp; hadoop">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 06 <span>•</span> Hive &amp; Hadoop</div><h2>Hadoop basic commands (HDFS) </h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Practice the most frequently used HDFS file and directory commands.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Open a terminal on a Hadoop client or configured lab machine.</li><li>Check that Hadoop is available with hadoop version.</li><li>Run the HDFS commands below. Replace the local file path with a real file.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>Typical checks: hadoop version prints the installed version; hdfs dfs -ls lists HDFS paths; -put uploads a file; -cat prints its contents; -get downloads it.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>hadoop version
+jps
+
+hdfs dfs -mkdir -p /user/$USER/practical
+hdfs dfs -ls /user/$USER
+hdfs dfs -put sample.txt /user/$USER/practical/
+hdfs dfs -cat /user/$USER/practical/sample.txt
+hdfs dfs -get /user/$USER/practical/sample.txt ./
+hdfs dfs -cp /user/$USER/practical/sample.txt /user/$USER/practical/copy.txt
+hdfs dfs -mv /user/$USER/practical/copy.txt /user/$USER/practical/new.txt
+hdfs dfs -du -h /user/$USER/practical
+hdfs dfs -count /user/$USER/practical
+hdfs dfs -rm -r /user/$USER/practical
+hdfs dfsadmin -report</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>HDFS paths and local paths are different. hdfs dfs commands operate on HDFS, not your current local folder.</li><li>Use hdfs dfs -rm -r carefully: it recursively deletes the specified HDFS directory.</li><li>On some installations, hadoop fs is an accepted generic alternative to hdfs dfs.</li><li>Starting services is environment-specific; common scripts are start-dfs.sh and start-yarn.sh when available.</li></ul></details>
+    </article><article class="experiment" id="exp-7" data-search="mongodb nosql create insertone social media post mongosh create and insert a social media post using mongodb mongodb">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 07 <span>•</span> MongoDB</div><h2>Create and insert a social media post using MongoDB</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Create a database collection and insert a post document using MongoDB.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Open mongosh (MongoDB Shell).</li><li>Select or create the social_media database.</li><li>Insert a document into the posts collection and display it.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>insertOne() returns an acknowledgement and an insertedId. find() displays the post document, including MongoDB&#x27;s generated _id.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>use social_media;
+
+db.posts.insertOne({
+  user: &quot;romil&quot;, text: &quot;My first post&quot;, likes: 0,
+  tags: [&quot;college&quot;, &quot;exam&quot;], createdAt: new Date()
+});
+db.posts.find();</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>MongoDB stores records as BSON documents (JSON-like documents).</li><li>A collection is created automatically when the first document is inserted.</li><li>The _id field is automatically generated unless you provide one.</li></ul></details>
+    </article><article class="experiment" id="exp-8" data-search="mongodb nosql updateone set inc social media post create and update a social media post using mongodb mongodb">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 08 <span>•</span> MongoDB</div><h2>Create and update a social media post using MongoDB</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Insert a post and then update its caption and like count.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Select the social_media database.</li><li>Insert a post with a unique post_id.</li><li>Use updateOne() with a filter and update operators, then verify the change.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>The post has the updated caption and likes = 1. updateOne() reports matchedCount and modifiedCount.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>use social_media;
+
+db.posts.insertOne({post_id: 1, user: &quot;romil&quot;, text: &quot;Hello&quot;, likes: 0});
+db.posts.updateOne(
+  {post_id: 1},
+  {$set: {text: &quot;Updated post&quot;}, $inc: {likes: 1}}
+);
+db.posts.findOne({post_id: 1});</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>The first argument to updateOne() is the filter that identifies the document.</li><li>$set changes a field; $inc increases a numeric field.</li><li>Use a unique key such as post_id to avoid unintentionally updating the wrong document.</li></ul></details>
+    </article><article class="experiment" id="exp-9" data-search="fm flajolet martin cardinality distinct count trailing zeros hash python implement the flajolet–martin (fm) algorithm algorithms (python)">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 09 <span>•</span> Algorithms (Python)</div><h2>Implement the Flajolet–Martin (FM) algorithm</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Estimate the number of distinct stream elements using the maximum number of trailing zero bits in hashed values.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Hash each stream item to an integer.</li><li>Find the largest number of trailing zero bits.</li><li>Estimate distinct items using 2^R / 0.77351.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>The exact distinct count is 7. The FM estimated count is approximate and may be above or below 7 because it is a probabilistic algorithm.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>import hashlib
+
+items = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;A&quot;, &quot;D&quot;, &quot;B&quot;, &quot;E&quot;]
+r = 0
+for item in items:
+    h = int(hashlib.sha256(item.encode()).hexdigest(), 16)
+    r = max(r, (h &amp; -h).bit_length() - 1)  # trailing zero bits
+
+print(&quot;FM estimate:&quot;, round(2**r / 0.77351))
+print(&quot;Exact count:&quot;, len(set(items)))</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>FM estimates the number of distinct values, not total records.</li><li>Repeated values produce the same hash and do not increase the maximum.</li><li>The result is approximate; 0.77351 is the FM correction factor.</li></ul></details>
+    </article><article class="experiment" id="exp-10" data-search="bloom filter python hash membership present absent false positive implement a bloom filter and test membership algorithms (python)">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 10 <span>•</span> Algorithms (Python)</div><h2>Implement a Bloom filter and test membership</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Use a bit array and multiple hash positions to test whether values may be present in a set.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Create a bit array of zeros.</li><li>Use hash slices to calculate bit positions.</li><li>Set bits when adding words; check them to test membership.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>apple: True
+banana: True
+orange: False (for this example; a Bloom filter can also return True for an item that was never added)</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>import hashlib
+
+size, bits = 100, [0] * 100
+def positions(x):
+    h = hashlib.sha256(x.encode()).digest()
+    return [int.from_bytes(h[i:i+4], &quot;big&quot;) % size for i in (0, 4, 8)]
+def add(x):
+    for p in positions(x): bits[p] = 1
+def contains(x):
+    return all(bits[p] for p in positions(x))
+
+for word in [&quot;apple&quot;, &quot;banana&quot;, &quot;mango&quot;]: add(word)
+for word in [&quot;apple&quot;, &quot;orange&quot;]: print(word, contains(word))</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>False means definitely not present (for a correctly implemented Bloom filter).</li><li>True means possibly present; a false positive is possible.</li><li>A standard Bloom filter does not produce false negatives for inserted items, provided bits are not cleared.</li><li>Larger bit arrays and a suitable number of hashes generally reduce the false-positive probability.</li></ul></details>
+    </article><article class="experiment" id="exp-11" data-search="hadoop map reduce wordcount java mapper reducer driver compile jar word count using hadoop mapreduce (java) algorithms (hadoop mapreduce)">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 11 <span>•</span> Algorithms (Hadoop MapReduce)</div><h2>Word Count using Hadoop MapReduce (Java)</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Count how many times each word occurs in an input file using a Mapper and Reducer.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Save the Java class as WordCount.java.</li><li>Create a local input text file and upload it to HDFS.</li><li>Compile the class with Hadoop&#x27;s classpath, package a JAR, run the job, and read the output.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>For input text: &#x27;cat dog cat&#x27; and &#x27;dog bird&#x27;, the output counts are: bird 1, cat 2, dog 2. Hadoop writes output files under the output directory.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>// WordCount.java
+import java.io.IOException;
+import java.util.StringTokenizer;
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.*;
+import org.apache.hadoop.mapreduce.*;
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+public class WordCount {
+  public static class Map extends Mapper&lt;Object, Text, Text, IntWritable&gt; {
+    public void map(Object key, Text value, Context c) throws IOException, InterruptedException {
+      StringTokenizer words = new StringTokenizer(value.toString().toLowerCase());
+      while (words.hasMoreTokens()) c.write(new Text(words.nextToken()), new IntWritable(1));
+    }
+  }
+  public static class Reduce extends Reducer&lt;Text, IntWritable, Text, IntWritable&gt; {
+    public void reduce(Text key, Iterable&lt;IntWritable&gt; values, Context c)
+        throws IOException, InterruptedException {
+      int sum = 0;
+      for (IntWritable v : values) sum += v.get();
+      c.write(key, new IntWritable(sum));
+    }
+  }
+  public static void main(String[] args) throws Exception {
+    Job job = Job.getInstance(new Configuration(), &quot;word count&quot;);
+    job.setJarByClass(WordCount.class);
+    job.setMapperClass(Map.class); job.setCombinerClass(Reduce.class);
+    job.setReducerClass(Reduce.class);
+    job.setOutputKeyClass(Text.class); job.setOutputValueClass(IntWritable.class);
+    FileInputFormat.addInputPath(job, new Path(args[0]));
+    FileOutputFormat.setOutputPath(job, new Path(args[1]));
+    System.exit(job.waitForCompletion(true) ? 0 : 1);
+  }
+}
+
+# Compile, upload input.txt, and run (output folder must not exist)
+javac -cp &quot;$(hadoop classpath)&quot; WordCount.java
+jar -cf wordcount.jar WordCount*.class
+hdfs dfs -mkdir -p input &amp;&amp; hdfs dfs -put input.txt input/
+hadoop jar wordcount.jar WordCount input output
+hdfs dfs -cat output/part-r-00000</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>Mapper emits (word, 1) pairs; the framework groups values by word; Reducer adds the counts.</li><li>The combiner performs local aggregation and is optional; summation is safe to use as a combiner.</li><li>The output directory must not already exist. Delete the old output directory before rerunning.</li><li>The sample tokenizer separates on whitespace and lowercases words; punctuation is not removed.</li></ul></details>
+    </article><article class="experiment" id="exp-12" data-search="r dataframe five employees display employee details create and display a data frame of five employees r programming">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 12 <span>•</span> R Programming</div><h2>Create and display a data frame of five employees</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Create an R data frame containing details of five employees and print it.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Open RStudio and create a new R script.</li><li>Define the employee data frame using data.frame().</li><li>Run the script and inspect the printed output.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>A data frame with five employees and four columns (ID, Name, Age and Salary) is displayed.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>employee &lt;- data.frame(
+  ID=101:105, Name=c(&quot;Aarav&quot;, &quot;Meera&quot;, &quot;Kabir&quot;, &quot;Isha&quot;, &quot;Neel&quot;),
+  Age=c(24, 26, 25, 27, 23), Salary=c(45000, 38000, 42000, 50000, 47000)
+)
+print(employee)</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>A data frame stores tabular data; each column can have a different data type.</li><li>All columns in a data frame must have the same number of rows.</li><li>Use head(employee), str(employee), or summary(employee) to inspect the data.</li></ul></details>
+    </article><article class="experiment" id="exp-13" data-search="r list heterogeneous character numeric logical vectors create and print a heterogeneous list in r r programming">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 13 <span>•</span> R Programming</div><h2>Create and print a heterogeneous list in R</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Create a list containing character, numeric and logical vectors, then print the list.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Use list() to group values of different types.</li><li>Give each element a descriptive name.</li><li>Print the list and optionally access individual elements with $.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>The printed list contains a character vector (name), a numeric vector (marks), and a logical vector (passed).</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>student &lt;- list(
+  name=c(&quot;Asha&quot;, &quot;Ravi&quot;, &quot;Neha&quot;),
+  marks=c(85, 78, 92),
+  passed=c(TRUE, TRUE, TRUE)
+)
+print(student)</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>A list can store elements of different types and lengths.</li><li>Use $name or [[1]] to access an element.</li><li>A vector normally contains values of one atomic type; a list can combine different types.</li></ul></details>
+    </article><article class="experiment" id="exp-14" data-search="r normal distribution bell curve histogram dnorm rnorm plot draw a bell curve for a random normal distribution r programming">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 14 <span>•</span> R Programming</div><h2>Draw a bell curve for a random normal distribution</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Generate random values from a normal distribution and plot a histogram with a normal density curve.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Generate random normal values using rnorm().</li><li>Draw a density-scaled histogram.</li><li>Add the normal density curve using dnorm().</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>A histogram of 1,000 random values appears with a smooth, bell-shaped normal density curve over it.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>set.seed(123)
+x &lt;- rnorm(1000, mean=50, sd=10)
+hist(x, probability=TRUE, col=&quot;skyblue&quot;, main=&quot;Bell Curve&quot;)
+curve(dnorm(x, 50, 10), add=TRUE, col=&quot;red&quot;, lwd=2)</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>rnorm(n, mean, sd) generates n random observations.</li><li>dnorm(x, mean, sd) calculates the normal density at x.</li><li>probability = TRUE scales the histogram as a density so it can be compared with dnorm().</li></ul></details>
+    </article><article class="experiment" id="exp-15" data-search="r barplot five subjects marks graph create a bar plot of marks in five subjects r programming">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 15 <span>•</span> R Programming</div><h2>Create a bar plot of marks in five subjects</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Display marks in five subjects using a bar plot.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Create a numeric vector of marks.</li><li>Create a character vector of subject names.</li><li>Pass both vectors to barplot().</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>A bar chart with five bars is displayed, one for each subject. The bar heights represent the marks.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>marks &lt;- c(82, 75, 90, 86, 88)
+barplot(marks, names.arg=c(&quot;DBMS&quot;, &quot;Java&quot;, &quot;Python&quot;, &quot;Stats&quot;, &quot;AI&quot;),
+        col=&quot;skyblue&quot;, main=&quot;Marks in Five Subjects&quot;, ylim=c(0, 100))</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>names.arg supplies the labels shown below the bars.</li><li>ylim = c(0, 100) fixes the vertical axis from 0 to 100.</li><li>The marks are sample values; replace them with the values given in your practical question.</li></ul></details>
+    </article><article class="experiment" id="exp-16" data-search="r matrix 5x4 3x3 labels byrow 2x2 by columns dimnames create matrices and fill them by rows or columns r programming">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 16 <span>•</span> R Programming</div><h2>Create matrices and fill them by rows or columns</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Create a 5 × 4 matrix, a labelled 3 × 3 matrix filled by rows, and a labelled 2 × 2 matrix filled by columns.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Use matrix() with nrow and ncol for each matrix.</li><li>Use byrow = TRUE for row-wise filling.</li><li>Use byrow = FALSE (the default) for column-wise filling, and dimnames for labels.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>m1 has 5 rows and 4 columns. m2 is filled left-to-right across each row (1 2 3 / 4 5 6 / 7 8 9). m3 is filled down columns (1 3 / 2 4). Row and column labels are printed with m2 and m3.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>print(matrix(1:20, 5, 4))
+print(matrix(1:9, 3, 3, byrow=TRUE,
+             dimnames=list(c(&quot;R1&quot;, &quot;R2&quot;, &quot;R3&quot;), c(&quot;C1&quot;, &quot;C2&quot;, &quot;C3&quot;))))
+print(matrix(1:4, 2, 2,
+             dimnames=list(c(&quot;R1&quot;, &quot;R2&quot;), c(&quot;C1&quot;, &quot;C2&quot;))))</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>R fills matrices by columns by default.</li><li>byrow = TRUE changes the filling order to rows.</li><li>dimnames is a list: the first item contains row names and the second contains column names.</li></ul></details>
+    </article><article class="experiment" id="exp-17" data-search="r seq sequence mean sum 20 50 60 91 create a sequence, find a mean, and calculate a sum r programming">
+      <div class="exp-top"><div><div class="eyebrow">EXPERIMENT 17 <span>•</span> R Programming</div><h2>Create a sequence, find a mean, and calculate a sum</h2></div><a class="top-link" href="#top" aria-label="Back to top">↑</a></div>
+      <p class="aim"><strong>Aim:</strong> Generate a sequence from 20 to 50, calculate the mean from 20 to 60, and calculate the sum from 51 to 91.</p>
+      <div class="content-grid">
+        <section class="mini-panel"><h3>Procedure</h3><ol><li>Use seq() to generate the sequence from 20 to 50.</li><li>Use mean() on the values 20 through 60.</li><li>Use sum() on the values 51 through 91.</li></ol></section>
+        <section class="mini-panel output-panel"><h3>Expected result</h3><pre>Mean of 20:60 = 40
+Sum of 51:91 = 2911
+The sequence contains every integer from 20 through 50.</pre></section>
+      </div>
+      <div class="code-heading"><h3>Program / commands</h3><button class="copy-btn" type="button">Copy code</button></div>
+      <pre class="code-block"><code>print(20:50)       # sequence
+print(mean(20:60))  # mean = 40
+print(sum(51:91))   # sum = 2911</code></pre>
+      <details class="exam-notes"><summary>Exam notes and common mistakes</summary><ul><li>The colon operator a:b creates an integer sequence including both endpoints.</li><li>There are 41 integers from 20 to 60, and their mean is the midpoint: 40.</li><li>There are 41 integers from 51 to 91; their sum is 41 × (51 + 91) / 2 = 2911.</li></ul></details>
+    </article>
+  </main>
+</div>
+<footer class="footer"><strong>Practical revision guide</strong> · Use the sample names, marks, paths and records as practice data. Follow your college lab's configured software versions and file paths.</footer>
+<script>
+const search = document.getElementById('search');
+const cards = [...document.querySelectorAll('.experiment')];
+const links = [...document.querySelectorAll('.nav-link')];
+const empty = document.getElementById('empty');
+search.addEventListener('input', () => {
+  const q = search.value.trim().toLowerCase();
+  let visible = 0;
+  cards.forEach(card => {
+    const show = !q || card.dataset.search.includes(q) || card.innerText.toLowerCase().includes(q);
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  links.forEach(link => {
+    const card = document.getElementById('exp-' + link.dataset.nav);
+    link.style.display = card && card.style.display !== 'none' ? '' : 'none';
+  });
+  document.querySelectorAll('.nav-group').forEach(group => {
+    group.style.display = [...group.querySelectorAll('.nav-link')].some(a => a.style.display !== 'none') ? '' : 'none';
+  });
+  empty.style.display = visible ? 'none' : 'block';
+});
+document.querySelectorAll('.copy-btn').forEach(button => {
+  button.addEventListener('click', async () => {
+    const text = button.closest('.experiment').querySelector('code').innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = 'Copied';
+      setTimeout(() => button.textContent = 'Copy code', 1300);
+    } catch (e) {
+      const range = document.createRange();
+      range.selectNodeContents(button.closest('.experiment').querySelector('code'));
+      const selection = window.getSelection();
+      selection.removeAllRanges(); selection.addRange(range);
+      button.textContent = 'Select and copy';
+    }
+  });
+});
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      links.forEach(a => a.classList.toggle('active', a.dataset.nav === entry.target.id.replace('exp-','')));
+    }
+  });
+}, {rootMargin:'-15% 0px -75% 0px'});
+cards.forEach(card => observer.observe(card));
+</script>
+</body>
+</html>
