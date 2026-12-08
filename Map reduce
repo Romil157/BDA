@@ -1,0 +1,12 @@
+text = "hello world hello python world"
+
+# MAP
+words = text.split()
+mapped = [(word, 1) for word in words]
+
+# REDUCE
+result = {}
+for word, count in mapped:
+    result[word] = result.get(word, 0) + count
+
+print(result) what the code for
